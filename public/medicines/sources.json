@@ -33,5 +33,12 @@
     "source": "https://ff.md/products/nervocalmin-somn-usor-80mg-3mg-valeriana-melatonina-caps",
     "originalImage": "https://cdn.shopify.com/s/files/1/0377/7092/0076/files/74222.jpg?v=1790665059",
     "file": "public/medicines/neurocalmin.jpg"
+  },
+  {
+    "id": "serenotte",
+    "product": "Serenotte 30 Compresse · Melatonina 1 mg",
+    "source": "https://specchiasol.it/prodotti/serenotte-30-compresse/",
+    "originalImage": "https://specchiasol.it/wp-content/uploads/2021/05/29690-4-SERENOTTE-1-MG-30-CPR-AST-768x768.png",
+    "file": "public/medicines/serenotte.jpg"
   }
 ]

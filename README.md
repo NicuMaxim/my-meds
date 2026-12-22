@@ -12,6 +12,8 @@ The Course settings offer three bedtime modes: Sedoxil, Nervocalmin, or **Choose
 
 ## Hosting options
 
+Serenotte (melatonin 1 mg) is a separate daily evening entry, independent of the bedtime choice. Its course can use a fixed number of days or **No end date** with an optional last day. Existing diaries receive the new course setting without losing earlier courses or doses. Its preset starts on 23 December 2026 at 18:00–18:30 (4.5–5 hours before a 23:00 bedtime), following the existing personal prescription. The package photo comes from the manufacturer; attribution is kept in `public/medicines/sources.json`.
+
 One codebase supports two independent deployment targets:
 
 | Target | Runtime | Storage | Instructions |

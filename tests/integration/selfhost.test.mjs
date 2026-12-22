@@ -50,6 +50,7 @@ test('built self-hosted server authenticates, persists settings and doses, and h
       return result.json();
     };
     const initial = await read();
+    assert.deepEqual(initial.settings.courses.serenotte, {start:'2026-12-23',days:null});
     const write = (body, extraHeaders = {}) => fetch(base + '/api/tracker', {
       method: 'POST', headers: { Cookie: cookie, Origin: base, 'Content-Type': 'application/json', Authorization: 'Bearer ' + initial.writeTicket, ...extraHeaders }, body: JSON.stringify(body),
     });
@@ -67,6 +68,11 @@ test('built self-hosted server authenticates, persists settings and doses, and h
       },
     };
     assert.equal((await write({ type: 'settings', settings })).status, 200);
+    const serenotte = { type:'mark',date:'2026-12-23',slot:'serenotte-pm',taken:true };
+    assert.equal((await write(serenotte)).status,200);
+    const ended = {...settings,courses:{...settings.courses,serenotte:{start:'2026-12-23',days:null,end:'2027-01-12'}}};
+    assert.equal((await write({type:'settings',settings:ended})).status,200);
+    assert.equal((await write({type:'settings',settings:{...ended,courses:{...ended.courses,serenotte:{start:'2026-12-23',days:null,end:'2026-12-22'}}}})).status,400);
     const occasional = { ...mark, date: '2026-11-14', dose: '0.5' };
     assert.equal((await write({ ...occasional, dose: '2' })).status, 400);
     assert.equal((await write(occasional)).status, 200);
@@ -77,6 +83,8 @@ test('built self-hosted server authenticates, persists settings and doses, and h
     const restored = await read();
     assert.equal(restored.settings.showPackageImages, false);
     assert.equal(restored.settings.night, 'both');
+    assert.deepEqual(restored.settings.courses.serenotte,ended.courses.serenotte);
+    assert.equal(restored.marks.find(row=>row.slot==='serenotte-pm'&&row.date==='2026-12-23').taken,1);
     assert.deepEqual(restored.settings.courses.neurocalmin, { start: '2026-11-13', days: 20 });
     assert.equal(restored.marks.find(row => row.date === occasional.date && row.slot === occasional.slot).dose, '0.5');
     assert.equal(restored.marks.find(row => row.date === '2026-11-13' && row.slot === 'neurocalmin-night').taken, 1);

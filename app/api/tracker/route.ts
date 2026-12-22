@@ -4,7 +4,7 @@ import { issueTicket, verifyTicket } from '../../write-ticket';
 import { getDb } from '../../../db';
 import { preferences, doses } from '../../../db/schema';
 import { eq } from 'drizzle-orm';
-import { defaults, validDate, slotIds, validNight } from '../../model';
+import { defaults, validDate, slotIds, validNight, normalizeSettings, validCourse, medicines } from '../../model';
 export const dynamic = 'force-dynamic';
 // Resolve the single diary stored in this database.
 async function diaryUserId(){
@@ -19,7 +19,7 @@ export async function GET() {
  if(!await hasSession())return Response.json({error:'Требуется вход'},{status:401,headers:{'Cache-Control':'no-store'}});
  const user={userId:await diaryUserId()};
  const db=getDb(); const [p,marks]=await Promise.all([db.select().from(preferences).where(eq(preferences.userId,user.userId)),db.select().from(doses).where(eq(doses.userId,user.userId))]);
- return Response.json({settings:p[0]?JSON.parse(p[0].data):defaults,marks,writeTicket:await issueTicket(signingSecret())},{headers:{'Cache-Control':'no-store'}});
+ return Response.json({settings:normalizeSettings(p[0]?JSON.parse(p[0].data):defaults),marks,writeTicket:await issueTicket(signingSecret())},{headers:{'Cache-Control':'no-store'}});
 }
 export async function POST(req:Request) {
  if(!await hasSession())return Response.json({error:'Требуется вход'},{status:401});
@@ -36,8 +36,9 @@ export async function POST(req:Request) {
  } else if(body.type==='settings') {
  const s=body.settings;
  if(!s || (s.showPackageImages!==undefined&&typeof s.showPackageImages!=='boolean') || !validNight(s.night)||!s.courses) throw Error('Некорректные настройки');
- for(const key of ['pramistar','magnilon','mydocalm','sedoxil','neurocalmin']) {const c=s.courses[key]; if(!c||!validDate(c.start)||!Number.isInteger(c.days)||c.days<1||c.days>365) throw Error('Проверьте даты и длительность курса');}
- const data=JSON.stringify({night:s.night,courses:s.courses,showPackageImages:s.showPackageImages!==false});
+ const courses=normalizeSettings(s).courses;
+ for(const {id} of medicines) {if(!validCourse(id,courses[id])) throw Error('Проверьте даты и длительность курса');}
+ const data=JSON.stringify({night:s.night,courses,showPackageImages:s.showPackageImages!==false});
  await db.insert(preferences).values({userId:user.userId,data}).onConflictDoUpdate({target:preferences.userId,set:{data}});
  } else throw Error('Неизвестное действие');
  return Response.json({ok:true});

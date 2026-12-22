@@ -2,6 +2,14 @@
 import {createContext,useContext,useEffect,useState} from 'react';
 export type Language='ru'|'en';
 export const english:Record<string,string>={
+ "1 таблетка · 1 мг мелатонина":"1 tablet · 1 mg melatonin",
+ "Ежедневно за 4,5–5 часов до сна: 18:00–18:30 при сне в 23:00. По назначению сомнолога для коррекции циркадных ритмов. Отмена по согласованию с врачом после 2–3 недель стабильного режима сна 23:00–07:00.":"Daily, 4.5–5 hours before sleep: 18:00–18:30 for a 23:00 bedtime. Prescribed by a sleep specialist for circadian rhythm adjustment. Discontinue in agreement with the doctor after 2–3 weeks of a stable 23:00–07:00 sleep schedule.",
+ "За 4,5–5 часов до сна · при сне в 23:00":"4.5–5 hours before sleep · for a 23:00 bedtime",
+ "С {date} · без даты окончания":"From {date} · no end date",
+ "Без даты окончания":"No end date",
+ "Дата окончания (необязательно)":"End date (optional)",
+ "Дата окончания Serenotte":"Serenotte end date",
+ "Пока дата окончания пуста, приём остаётся в дневнике каждый день. Когда курс завершится, укажите последний день приёма и сохраните настройки. История сохранится.":"Leave the end date empty to keep a daily entry. When the course ends, enter the last day taken and save settings. History will be kept.",
  'На выбор: Nervocalmin / Sedoxil':'Choose nightly: Nervocalmin / Sedoxil',
  'В этом режиме Nervocalmin идёт по курсу, а Sedoxil доступен для разовых отметок без курса.':'In this mode, Nervocalmin follows its course; Sedoxil is available for as-needed entries without a course.',
  'Отметьте фактически принятый препарат. Каждый приём сохранится в истории своего лекарства.':'Record the medicine you actually took. Each dose is saved in that medicine’s history.',
